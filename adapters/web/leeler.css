@@ -1,0 +1,155 @@
+/**
+ * Leeler Design System — Web CSS variables
+ *
+ * Import in your Next.js / web app:
+ *   @import "@leeler/design-system/adapters/web";
+ *
+ * Then set data-theme on <html>:
+ *   <html data-theme="leeler-core" class="dark">
+ */
+
+/* ── Leeler Core (default) ─────────────────────────────────────────────── */
+
+:root,
+[data-theme="leeler-core"] {
+  --leeler-primary: 8 145 178;
+  --leeler-primary-subtle: 207 250 254;
+  --leeler-primary-foreground: 255 255 255;
+  --leeler-background: 250 250 250;
+  --leeler-surface: 255 255 255;
+  --leeler-surface-raised: 244 244 245;
+  --leeler-border: 228 228 231;
+  --leeler-border-subtle: 244 244 245;
+  --leeler-text: 9 9 11;
+  --leeler-text-muted: 113 113 122;
+  --leeler-text-inverse: 250 250 250;
+  --leeler-success: 22 163 74;
+  --leeler-success-foreground: 255 255 255;
+  --leeler-warning: 217 119 6;
+  --leeler-warning-foreground: 255 255 255;
+  --leeler-danger: 220 38 38;
+  --leeler-danger-foreground: 255 255 255;
+  --leeler-info: 8 145 178;
+  --leeler-info-foreground: 255 255 255;
+
+  /* Shape & motion (constant across themes) */
+  --leeler-radius-sm: 4px;
+  --leeler-radius-md: 8px;
+  --leeler-radius-lg: 12px;
+  --leeler-radius-xl: 16px;
+  --leeler-radius-2xl: 20px;
+  --leeler-radius-3xl: 24px;
+  --leeler-radius-full: 9999px;
+  --leeler-duration-fast: 120ms;
+  --leeler-duration-base: 200ms;
+  --leeler-duration-slow: 320ms;
+  --leeler-easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root.dark,
+[data-theme="leeler-core"].dark,
+.dark [data-theme="leeler-core"],
+.dark:root {
+  --leeler-primary: 34 211 238;
+  --leeler-primary-subtle: 22 78 99;
+  --leeler-primary-foreground: 8 47 73;
+  --leeler-background: 0 0 0;
+  --leeler-surface: 24 24 27;
+  --leeler-surface-raised: 39 39 42;
+  --leeler-border: 39 39 42;
+  --leeler-border-subtle: 24 24 27;
+  --leeler-text: 250 250 250;
+  --leeler-text-muted: 161 161 170;
+  --leeler-text-inverse: 9 9 11;
+  --leeler-success: 74 222 128;
+  --leeler-success-foreground: 9 9 11;
+  --leeler-warning: 251 191 36;
+  --leeler-warning-foreground: 9 9 11;
+  --leeler-danger: 248 113 113;
+  --leeler-danger-foreground: 9 9 11;
+  --leeler-info: 34 211 238;
+  --leeler-info-foreground: 8 47 73;
+}
+
+/* ── Leeler Fintech ────────────────────────────────────────────────────── */
+
+[data-theme="leeler-fintech"] {
+  --leeler-primary: 15 118 110;
+  --leeler-primary-subtle: 153 246 228;
+  --leeler-background: 248 250 252;
+  --leeler-surface-raised: 241 245 249;
+  --leeler-border: 226 232 240;
+  --leeler-text: 15 23 42;
+  --leeler-text-muted: 100 116 139;
+  --leeler-info: 59 130 246;
+}
+
+.dark [data-theme="leeler-fintech"],
+[data-theme="leeler-fintech"].dark {
+  --leeler-primary: 45 212 191;
+  --leeler-primary-subtle: 4 47 46;
+  --leeler-background: 10 10 20;
+  --leeler-surface: 17 17 34;
+  --leeler-surface-raised: 22 22 42;
+  --leeler-border: 38 38 60;
+  --leeler-text: 248 250 252;
+  --leeler-text-muted: 148 163 184;
+  --leeler-info: 96 165 250;
+  --leeler-info-foreground: 15 23 42;
+}
+
+/* ── Leeler Lab ────────────────────────────────────────────────────────── */
+
+[data-theme="leeler-lab"] {
+  --leeler-primary: 34 211 238;
+  --leeler-primary-subtle: 236 254 255;
+  --leeler-background: 255 255 255;
+  --leeler-surface: 250 250 250;
+  --leeler-text: 23 23 23;
+  --leeler-text-muted: 82 82 91;
+}
+
+.dark [data-theme="leeler-lab"],
+[data-theme="leeler-lab"].dark {
+  --leeler-primary: 103 232 249;
+  --leeler-primary-subtle: 22 78 99;
+  --leeler-primary-foreground: 8 47 73;
+  --leeler-background: 9 9 11;
+  --leeler-border: 63 63 70;
+  --leeler-text: 255 255 255;
+}
+
+/* ── Base styles ───────────────────────────────────────────────────────── */
+
+body {
+  background: rgb(var(--leeler-background));
+  color: rgb(var(--leeler-text));
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utility classes for quick prototyping */
+.leeler-heading {
+  font-family: var(--font-playfair), ui-serif, Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.leeler-pill {
+  border-radius: var(--leeler-radius-full);
+  transition: color var(--leeler-duration-base) var(--leeler-easing),
+    background-color var(--leeler-duration-base) var(--leeler-easing),
+    border-color var(--leeler-duration-base) var(--leeler-easing);
+}
+
+.leeler-card {
+  border-radius: var(--leeler-radius-3xl);
+  background: rgb(var(--leeler-surface));
+  border: 1px solid rgb(var(--leeler-border));
+}
+
+.leeler-accent-glow {
+  box-shadow: 0 0 24px rgb(var(--leeler-primary) / 0.25);
+}
